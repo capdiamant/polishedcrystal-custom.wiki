@@ -1,0 +1,1 @@
+Dumping ground of notes I've taken while making this hack
