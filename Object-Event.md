@@ -26,6 +26,20 @@ The argument order and Pokémon-specific packing are defined in `maps.asm:102-13
 
 So, in plain language: **place a Dodrio icon at map tile `(6, 4)`; use Pokémon movement and a brown palette; when the player interacts with it, run `CopycatsDodrioScript`.**
 
+.
+
+
+***
+
+For Clefairy object,
+
+```z80-asm
+object_event  6,  1, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, CLEFAIRY, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, NO_FORM, CopycatsHouse2FDollScript, EVENT_COPYCATS_HOUSE_2F_DOLL
+```
+
+The last parameter there, `EVENT_COPYCATS_HOUSE_2F_DOLL` — Controls whether the object is visible. This flag starts set, which hides the doll; when the lost item is returned, the script clears it, making the doll appear again.
+
+.
 
 
 ***
