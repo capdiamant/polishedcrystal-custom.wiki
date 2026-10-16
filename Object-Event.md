@@ -53,3 +53,31 @@ object_event  6,  4, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, DODRIO, -1, PAL_M
 ```
 
 The object remains visible, but interacting with it does nothing. `OBJECTTYPE_DONOTHING` dispatches to the no-op handler, so the pointer isn’t used; the macro still needs that argument slot. If you want to keep Dodrio’s current movement behavior, leave `SPRITEMOVEDATA_POKEMON` instead of changing it to `SPRITEMOVEDATA_STILL`. These behaviors are defined in `events.asm:586` and `maps.asm:102`.
+
+***
+
+
+## Non-Pokemon Objects
+
+Reference: MrPokemonsHouse.asm
+
+The `object_event` macro’s argument order is defined in `maps.asm:102`. For this line:
+
+```asm
+object_event 4, 4, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GOT_POKEDEX_FROM_OAK
+```
+
+1. `4` — X coordinate (column).
+2. `4` — Y coordinate (row). The macro stores both coordinates with an internal `+4` offset.
+3. `SPRITE_BOOK_PAPER_POKEDEX` — which sprite graphic to use.
+4. `SPRITEMOVEDATA_STANDING_LEFT` — movement/facing: stationary, facing left. In this case, facing left is Pokedex sprite
+5. `0` — Y radius. (movement radius)
+6. `0` — X radius. (movement radius)
+7. `-1` — time-of-day mask; `-1` means available at all times.
+8. `PAL_NPC_RED` — use the red NPC palette.
+9. `OBJECTTYPE_SCRIPT` — this object uses a script interaction type.
+10. `0` — sight range field; set to zero here.
+11. `ObjectEvent` — script pointer. `ObjectEvent` is a no-op script, so examining the object runs no custom behavior.
+12. `EVENT_GOT_POKEDEX_FROM_OAK` — event flag controlling visibility. Once this flag is set, the object is hidden.
+
+The specific values and flag are in `MrPokemonsHouse.asm:25`; `ObjectEvent` is defined as an empty script in `header.asm:103`.
